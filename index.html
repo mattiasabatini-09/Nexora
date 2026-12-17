@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="Nexora: una selezione curata di abbigliamento e accessori di alta moda pre-loved, autenticati con cura.">
+  <title>Nexora — Il lusso, da vivere ancora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #faf9f6;
+      --white: #fff;
+      --ink: #1a1a1a;
+      --muted: #77736d;
+      --line: #e7e3dc;
+      --gold: #a68b60;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --header-height: 76px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 18px); }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 14px; -webkit-font-smoothing: antialiased; }
+    body.locked { overflow: hidden; }
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; }
+    .eyebrow { color: var(--gold); font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+    .serif { font-family: var(--serif); font-weight: 400; }
+    .icon { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
+
+    .site-header {
+      position: fixed; inset: 0 0 auto; z-index: 20; height: var(--header-height);
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      padding: 0 5.2%; color: var(--white); transition: background .35s ease, color .35s ease, box-shadow .35s ease;
+    }
+    .site-header.scrolled, .site-header.menu-open { color: var(--ink); background: rgba(250,249,246,.97); box-shadow: 0 1px 0 rgba(26,26,26,.07); backdrop-filter: blur(12px); }
+    .main-nav, .header-actions { display: flex; align-items: center; gap: 29px; }
+    .main-nav a, .header-actions button { font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
+    .main-nav a { position: relative; }
+    .main-nav a::after { position: absolute; right: 0; bottom: -5px; left: 0; height: 1px; background: currentColor; content: ""; transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+    .main-nav a:hover::after { transform: scaleX(1); }
+    .wordmark { font-family: var(--serif); font-size: 27px; letter-spacing: .17em; }
+    .header-actions { justify-content: flex-end; gap: 21px; }
+    .header-actions button, .icon-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 7px 0; border: 0; background: transparent; cursor: pointer; }
+    .header-actions .action-label { font-size: 9px; }
+    .bag-count { display: inline-grid; width: 17px; height: 17px; place-items: center; border: 1px solid currentColor; border-radius: 50%; font-size: 9px; }
+    .mobile-menu { display: none !important; }
+
+    .hero { position: relative; min-height: 690px; height: min(840px, 100svh); display: grid; place-items: center; overflow: hidden; color: var(--white); background: #82776e; }
+    .hero::before { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,18,16,.47), rgba(20,18,16,.12) 65%, rgba(20,18,16,.1)), url("https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2400&q=88") center 38% / cover; content: ""; transform: scale(1.015); animation: heroReveal 1.3s ease both; }
+    .hero-content { position: relative; width: min(680px, 88%); margin-top: 40px; text-align: center; animation: rise .9s .15s ease both; }
+    .hero .eyebrow { color: #e2d5be; }
+    .hero h1 { margin: 24px 0 17px; font-size: clamp(52px, 8.6vw, 106px); line-height: .98; letter-spacing: -.035em; }
+    .hero p { margin: 0 auto 32px; color: rgba(255,255,255,.86); font-size: 12px; letter-spacing: .08em; }
+    .button-outline { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 26px; border: 1px solid rgba(255,255,255,.78); background: transparent; color: var(--white); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; transition: color .35s, background .35s, border-color .35s; cursor: pointer; }
+    .button-outline:hover { border-color: var(--paper); background: var(--paper); color: var(--ink); }
+    .hero-caption { position: absolute; right: 5.2%; bottom: 28px; color: rgba(255,255,255,.75); font-size: 9px; letter-spacing: .13em; text-transform: uppercase; }
+
+    .section { padding: 116px 7.2%; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 38px; }
+    .section-heading h2 { margin: 10px 0 0; font-size: clamp(34px, 4vw, 50px); letter-spacing: -.025em; }
+    .text-link { display: inline-flex; align-items: center; gap: 10px; padding-bottom: 5px; border-bottom: 1px solid var(--gold); font-size: 9px; letter-spacing: .15em; text-transform: uppercase; }
+    .text-link span { font-size: 16px; transition: transform .25s ease; }
+    .text-link:hover span { transform: translateX(4px); }
+    .arrival-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 22px; }
+    .product-card { min-width: 0; cursor: pointer; }
+    .product-image { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: #eeeae4; }
+    .product-image img { position: absolute; inset: 0; height: 100%; object-fit: cover; transition: opacity .65s ease, transform 1.1s cubic-bezier(.2,.7,.2,1); }
+    .product-image .back-image { opacity: 0; }
+    .product-card:hover .product-image .front-image { transform: scale(1.035); }
+    .product-card:hover .product-image .back-image { opacity: 1; transform: scale(1.025); }
+    .condition { position: absolute; top: 13px; left: 13px; padding: 8px 10px; background: rgba(250,249,246,.92); color: #5e594f; font-size: 8px; letter-spacing: .11em; text-transform: uppercase; }
+    .quick-view { position: absolute; right: 12px; bottom: 12px; left: 12px; padding: 13px 10px; border: 0; background: rgba(250,249,246,.94); font-size: 9px; letter-spacing: .13em; text-transform: uppercase; opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s; cursor: pointer; }
+    .product-card:hover .quick-view, .quick-view:focus-visible { opacity: 1; transform: translateY(0); }
+    .product-info { display: flex; justify-content: space-between; gap: 12px; padding-top: 15px; }
+    .product-brand { margin: 0 0 5px; color: var(--muted); font-size: 9px; letter-spacing: .13em; text-transform: uppercase; }
+    .product-name { margin: 0; font-family: var(--serif); font-size: 17px; }
+    .product-price { flex: 0 0 auto; margin: 2px 0 0; font-size: 11px; }
+
+    .story { display: grid; grid-template-columns: 1fr 1fr; min-height: 610px; background: #f0eee8; }
+    .story-image { min-height: 610px; overflow: hidden; }
+    .story-image img { height: 100%; min-height: 610px; object-fit: cover; object-position: center 38%; }
+    .story-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 12% 14%; }
+    .story-copy h2 { max-width: 470px; margin: 20px 0; font-size: clamp(39px, 5vw, 62px); line-height: 1.08; letter-spacing: -.03em; }
+    .story-copy p { max-width: 430px; margin: 0 0 25px; color: #68645e; font-size: 12px; line-height: 2; }
+
+    .service { position: relative; min-height: 370px; display: grid; place-items: center; padding: 70px 20px; overflow: hidden; color: var(--white); text-align: center; background: #38352f; }
+    .service::before { position: absolute; inset: 0; background: linear-gradient(rgba(27,25,22,.58), rgba(27,25,22,.58)), url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=2000&q=85") center 47% / cover; content: ""; }
+    .service-content { position: relative; max-width: 590px; }
+    .service .eyebrow { color: #e2d5be; }
+    .service h2 { margin: 17px 0 12px; font-size: clamp(36px, 5vw, 54px); }
+    .service p { margin: 0 0 24px; color: rgba(255,255,255,.8); font-size: 12px; line-height: 1.8; }
+
+    .catalog { padding-top: 90px; }
+    .catalog-top { margin-bottom: 42px; text-align: center; }
+    .catalog-top h1 { margin: 12px 0; font-size: clamp(42px, 6vw, 68px); }
+    .catalog-top p { margin: 0; color: var(--muted); font-size: 12px; }
+    .catalog-layout { display: grid; grid-template-columns: 205px minmax(0,1fr); gap: 40px; }
+    .filters { border-top: 1px solid var(--line); }
+    .filter-group { padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .filter-group label { display: block; margin-bottom: 12px; font-size: 9px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+    .filter-group select { width: 100%; padding: 9px 24px 9px 0; border: 0; appearance: none; color: var(--muted); background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%2377736d'/%3E%3C/svg%3E") right center / 10px no-repeat; font-size: 11px; cursor: pointer; }
+    .catalog-results { min-width: 0; }
+    .results-bar { display: flex; justify-content: space-between; align-items: center; margin: 0 0 18px; color: var(--muted); font-size: 10px; }
+    .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 18px; }
+    .empty-state { grid-column: 1 / -1; padding: 90px 20px; color: var(--muted); text-align: center; }
+
+    .site-footer { padding: 66px 7.2% 25px; background: #f0eee8; }
+    .footer-main { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.4fr; gap: 40px; padding-bottom: 55px; }
+    .footer-brand .wordmark { display: inline-block; margin-bottom: 14px; font-size: 25px; }
+    .footer-brand p, .newsletter p { max-width: 245px; color: var(--muted); font-size: 10px; line-height: 1.9; }
+    .footer-column h3, .newsletter h3 { margin: 2px 0 17px; font-size: 9px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; }
+    .footer-column a { display: block; width: fit-content; margin: 11px 0; color: #66615b; font-size: 10px; transition: color .2s; }
+    .footer-column a:hover { color: var(--gold); }
+    .newsletter form { display: flex; border-bottom: 1px solid #b9b3a8; }
+    .newsletter input { width: 100%; min-width: 0; padding: 11px 3px; border: 0; outline: 0; background: transparent; font-size: 10px; }
+    .newsletter button { padding: 0 3px 0 12px; border: 0; background: transparent; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+    .newsletter-note { min-height: 15px; color: var(--muted); font-size: 9px; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 19px; border-top: 1px solid #ddd9d1; color: #817c74; font-size: 9px; letter-spacing: .04em; }
+
+    .overlay { position: fixed; inset: 0; z-index: 40; display: flex; justify-content: flex-end; background: rgba(25,23,20,.36); opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
+    .overlay.open { opacity: 1; visibility: visible; }
+    .drawer { width: min(850px, 100%); height: 100%; overflow-y: auto; background: var(--paper); transform: translateX(35px); transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+    .overlay.open .drawer { transform: translateX(0); }
+    .drawer-header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 20px 28px; border-bottom: 1px solid var(--line); background: rgba(250,249,246,.96); }
+    .drawer-header h2 { margin: 0; font-family: var(--serif); font-size: 21px; font-weight: 400; }
+    .close-button { width: 34px; height: 34px; border: 0; background: transparent; font-size: 23px; font-weight: 300; cursor: pointer; }
+    .detail-layout { display: grid; grid-template-columns: 1fr .83fr; }
+    .detail-gallery img { aspect-ratio: 4 / 5; object-fit: cover; }
+    .detail-gallery img + img { margin-top: 8px; }
+    .detail-copy { position: sticky; top: 78px; align-self: start; padding: 45px 34px; }
+    .detail-copy h3 { margin: 9px 0; font-size: 32px; line-height: 1.15; }
+    .detail-price { margin: 16px 0 25px; font-size: 13px; }
+    .detail-description { color: #6f6a63; font-size: 11px; line-height: 1.9; }
+    .detail-condition { margin: 22px 0; padding: 13px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: #5e594f; font-size: 10px; line-height: 1.7; }
+    .detail-copy h4 { margin: 20px 0 10px; font-size: 9px; letter-spacing: .13em; text-transform: uppercase; }
+    .size-select { width: 100%; padding: 12px; border: 1px solid #d6d1c9; background: transparent; font-size: 11px; }
+    .add-button { width: 100%; margin-top: 14px; padding: 15px; border: 1px solid var(--ink); background: var(--ink); color: var(--white); font-size: 9px; letter-spacing: .15em; text-transform: uppercase; cursor: pointer; transition: background .3s, color .3s; }
+    .add-button:hover { background: transparent; color: var(--ink); }
+    .detail-assurance { margin-top: 22px; color: var(--muted); font-size: 9px; line-height: 1.9; }
+    .cart-drawer { width: min(440px, 100%); }
+    .cart-content { padding: 25px 28px; }
+    .cart-empty { padding: 65px 10px; color: var(--muted); font-family: var(--serif); font-size: 22px; text-align: center; }
+    .cart-item { display: grid; grid-template-columns: 85px 1fr auto; gap: 15px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .cart-item img { width: 85px; aspect-ratio: 4 / 5; object-fit: cover; }
+    .cart-item h3 { margin: 3px 0 7px; font-family: var(--serif); font-size: 15px; font-weight: 400; }
+    .cart-item p { margin: 0; color: var(--muted); font-size: 9px; line-height: 1.8; }
+    .remove-item { align-self: start; border: 0; background: transparent; color: var(--muted); font-size: 9px; text-decoration: underline; cursor: pointer; }
+    .cart-total { display: flex; justify-content: space-between; margin: 25px 0 14px; font-size: 11px; }
+    .cart-disclaimer { color: var(--muted); font-size: 9px; line-height: 1.8; }
+    .search-panel { position: fixed; inset: 0 0 auto; z-index: 35; padding: 105px 7.2% 32px; background: var(--paper); box-shadow: 0 10px 30px rgba(0,0,0,.08); transform: translateY(-12px); opacity: 0; visibility: hidden; transition: .3s; }
+    .search-panel.open { transform: translateY(0); opacity: 1; visibility: visible; }
+    .search-panel form { display: flex; align-items: center; gap: 14px; max-width: 900px; margin: 0 auto; border-bottom: 1px solid #b9b3a8; }
+    .search-panel input { width: 100%; padding: 16px 0; border: 0; outline: 0; background: transparent; font-family: var(--serif); font-size: 25px; }
+    .search-panel button { border: 0; background: transparent; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+    .toast { position: fixed; right: 25px; bottom: 25px; z-index: 60; max-width: min(360px, calc(100vw - 50px)); padding: 15px 19px; background: var(--ink); color: var(--white); font-size: 10px; line-height: 1.6; opacity: 0; transform: translateY(10px); pointer-events: none; transition: .3s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .mobile-nav { display: none; }
+
+    @keyframes heroReveal { from { opacity: .6; transform: scale(1.055); } to { opacity: 1; transform: scale(1.015); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 900px) {
+      .site-header { padding-inline: 4%; }
+      .main-nav { gap: 16px; }
+      .main-nav a, .header-actions .action-label { font-size: 8px; }
+      .header-actions { gap: 14px; }
+      .section { padding: 88px 5%; }
+      .catalog { padding-top: 82px; }
+      .catalog-layout { grid-template-columns: 165px minmax(0,1fr); gap: 24px; }
+      .catalog-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .footer-main { grid-template-columns: repeat(2, 1fr); gap: 34px; }
+      .story-copy { padding: 10%; }
+    }
+    @media (max-width: 640px) {
+      :root { --header-height: 64px; }
+      .site-header { grid-template-columns: 1fr auto 1fr; padding-inline: 5%; }
+      .main-nav { display: none; }
+      .wordmark { font-size: 24px; }
+      .header-actions { gap: 16px; }
+      .header-actions .action-label, .header-actions .account-action { display: none; }
+      .mobile-menu { display: inline-flex !important; }
+      .hero { min-height: 650px; height: 94svh; }
+      .hero::before { background-position: 54% center; }
+      .hero h1 { font-size: clamp(53px, 15vw, 82px); }
+      .hero p { max-width: 270px; line-height: 1.7; }
+      .hero-caption { right: 5%; bottom: 18px; font-size: 8px; }
+      .section { padding: 76px 5%; }
+      .section-heading { align-items: start; flex-direction: column; margin-bottom: 25px; }
+      .section-heading .text-link { margin-top: 0; }
+      .arrival-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px 12px; }
+      .product-name { font-size: 15px; }
+      .product-info { flex-direction: column; gap: 6px; }
+      .product-price { margin: 0; }
+      .quick-view { display: none; }
+      .condition { top: 8px; left: 8px; padding: 7px; font-size: 7px; }
+      .story { grid-template-columns: 1fr; }
+      .story-image, .story-image img { min-height: 430px; height: 430px; }
+      .story-copy { padding: 66px 8%; }
+      .service { min-height: 350px; }
+      .catalog { padding-top: 82px; }
+      .catalog-top { margin-bottom: 30px; }
+      .catalog-layout { grid-template-columns: 1fr; gap: 18px; }
+      .filters { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 18px; }
+      .filter-group { padding: 12px 0; }
+      .catalog-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px 12px; }
+      .footer-main { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 30px 20px; }
+      .site-footer { padding: 52px 6% 20px; }
+      .footer-bottom { flex-direction: column; gap: 9px; }
+      .detail-layout { grid-template-columns: 1fr; }
+      .detail-gallery { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; }
+      .detail-gallery img, .detail-gallery img + img { margin: 0; aspect-ratio: 3 / 4; }
+      .detail-copy { position: static; padding: 28px 22px 40px; }
+      .drawer-header { padding: 16px 20px; }
+      .search-panel { padding: 88px 6% 22px; }
+      .search-panel input { font-size: 20px; }
+      .mobile-nav { position: fixed; inset: var(--header-height) 0 auto; z-index: 19; display: flex; flex-direction: column; padding: 8px 6% 20px; background: var(--paper); box-shadow: 0 10px 20px rgba(0,0,0,.06); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: .25s; }
+      .mobile-nav.open { opacity: 1; visibility: visible; transform: translateY(0); }
+      .mobile-nav a { padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <nav class="main-nav" aria-label="Navigazione principale">
+      <a href="#collezione">Collezione</a>
+      <a href="#storia">La nostra storia</a>
+    </nav>
+    <a class="wordmark" href="#inizio" aria-label="Nexora, homepage">NEXORA</a>
+    <div class="header-actions">
+      <button class="icon-button" id="search-toggle" aria-label="Apri la ricerca">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span class="action-label">Cerca</span>
+      </button>
+      <button class="icon-button account-action" id="account-action" aria-label="Informazioni sull'account">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.3"></circle><path d="M5 21c.7-4.1 3-6 7-6s6.3 1.9 7 6"></path></svg><span class="action-label">Account</span>
+      </button>
+      <button class="icon-button" id="cart-toggle" aria-label="Apri la shopping bag">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg><span class="action-label">Bag</span><span class="bag-count" id="bag-count">0</span>
+      </button>
+      <button class="icon-button mobile-menu" id="menu-toggle" aria-label="Apri il menu" aria-expanded="false">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg>
+      </button>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Navigazione mobile">
+    <a href="#collezione">Collezione</a><a href="#storia">La nostra storia</a><a href="#servizio">Personal shopping</a>
+  </nav>
+
+  <main>
+    <section class="hero" id="inizio">
+      <div class="hero-content">
+        <span class="eyebrow">Una selezione, per sempre</span>
+        <h1 class="serif">Il lusso,<br>da vivere ancora.</h1>
+        <p>Icone senza tempo. Scelte con cura, pronte per una nuova storia.</p>
+        <a class="button-outline" href="#collezione">Esplora la collezione</a>
+      </div>
+      <span class="hero-caption">Pre-loved, scelto con intenzione</span>
+    </section>
+
+    <section class="section" id="collezione">
+      <div class="section-heading">
+        <div><span class="eyebrow">Pezzi scelti, nuove storie</span><h2 class="serif">Nuovi arrivi</h2></div>
+        <a class="text-link" href="#catalogo">Scopri la selezione <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="arrival-grid" id="arrival-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="story" id="storia">
+      <div class="story-image">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1400&q=85" alt="Una selezione di capi scelti con cura" loading="lazy">
+      </div>
+      <div class="story-copy">
+        <span class="eyebrow">Il valore di ciò che resta</span>
+        <h2 class="serif">Il tempo è il lusso più raro.</h2>
+        <p>Crediamo nei capi fatti per durare e nelle storie che meritano di continuare. Ogni pezzo Nexora è selezionato con attenzione per qualità, carattere e autenticità: una scelta più consapevole, senza rinunciare alla bellezza.</p>
+        <a class="text-link" href="#catalogo">La nostra selezione <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="service" id="servizio">
+      <div class="service-content">
+        <span class="eyebrow">Un'attenzione personale</span>
+        <h2 class="serif">La ricerca, insieme.</h2>
+        <p>Il pezzo giusto non si trova per caso. Raccontaci cosa cerchi: il nostro servizio di personal shopping ti accompagna nella selezione.</p>
+        <a class="button-outline" href="mailto:atelier@nexora.it?subject=Personal%20shopping%20Nexora">Parla con il nostro atelier</a>
+      </div>
+    </section>
+
+    <section class="section catalog" id="catalogo">
+      <div class="catalog-top">
+        <span class="eyebrow">La selezione Nexora</span>
+        <h1 class="serif">Oggetti da custodire.</h1>
+        <p>Moda di seconda mano, selezionata pezzo per pezzo.</p>
+      </div>
+      <div class="catalog-layout">
+        <aside class="filters" aria-label="Filtri catalogo">
+          <div class="filter-group"><label for="filter-category">Categoria</label><select id="filter-category"><option value="">Tutte le categorie</option><option>Abbigliamento</option><option>Borse</option><option>Accessori</option></select></div>
+          <div class="filter-group"><label for="filter-size">Taglia</label><select id="filter-size"><option value="">Tutte le taglie</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>Unica</option></select></div>
+          <div class="filter-group"><label for="filter-color">Colore</label><select id="filter-color"><option value="">Tutti i colori</option><option>Nero</option><option>Avorio</option><option>Cammello</option><option>Bordeaux</option><option>Marrone</option></select></div>
+          <div class="filter-group"><label for="filter-designer">Designer</label><select id="filter-designer"><option value="">Tutti i designer</option></select></div>
+        </aside>
+        <div class="catalog-results">
+          <div class="results-bar"><span id="results-count"></span><span>Selezione curata</span></div>
+          <div class="catalog-grid" id="catalog-grid" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand"><a class="wordmark" href="#inizio">NEXORA</a><p>Il lusso continua. Una selezione di moda pre-loved, scelta con cura e rispetto per ciò che dura.</p></div>
+      <div class="footer-column"><h3>Assistenza</h3><a href="mailto:atelier@nexora.it">Servizio clienti</a><a href="#servizio">Personal shopping</a><a href="mailto:atelier@nexora.it?subject=Spedizioni%20Nexora">Spedizioni e resi</a></div>
+      <div class="footer-column"><h3>La selezione</h3><a href="#catalogo">Abbigliamento</a><a href="#catalogo">Borse e accessori</a><a href="#storia">Autenticità e cura</a></div>
+      <div class="newsletter"><h3>Una nota da Nexora</h3><p>Nuovi arrivi e storie di pezzi speciali, con discrezione.</p><form id="newsletter-form"><input type="email" placeholder="Il tuo indirizzo email" aria-label="Il tuo indirizzo email" required><button type="submit">Iscriviti</button></form><div class="newsletter-note" id="newsletter-note">Iscrizione dimostrativa: il servizio newsletter non è ancora collegato.</div></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 Nexora. Una nuova storia, ogni giorno.</span><span>Selezione second-hand curata. Immagini a scopo illustrativo.</span></div>
+  </footer>
+
+  <div class="search-panel" id="search-panel" aria-label="Cerca nel catalogo">
+    <form id="search-form"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input id="search-input" type="search" placeholder="Cerca un capo o un designer…" autocomplete="off"><button type="button" id="search-close">Chiudi</button></form>
+  </div>
+
+  <div class="overlay" id="product-overlay" aria-hidden="true">
+    <section class="drawer" role="dialog" aria-modal="true" aria-labelledby="detail-name">
+      <div class="drawer-header"><h2>Un pezzo speciale</h2><button class="close-button" data-close="product-overlay" aria-label="Chiudi">&times;</button></div>
+      <div class="detail-layout">
+        <div class="detail-gallery" id="detail-gallery"></div>
+        <div class="detail-copy" id="detail-copy"></div>
+      </div>
+    </section>
+  </div>
+  <div class="overlay" id="cart-overlay" aria-hidden="true">
+    <section class="drawer cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <div class="drawer-header"><h2 id="cart-title">La tua shopping bag</h2><button class="close-button" data-close="cart-overlay" aria-label="Chiudi">&times;</button></div>
+      <div class="cart-content" id="cart-content"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const products = [
+      { id: 1, brand: "Max Mara", name: "Cappotto in lana e cashmere", price: 690, category: "Abbigliamento", size: "M", color: "Cammello", condition: "Ottime condizioni", image: "photo-1591047139829-d91aecb6caea", back: "photo-1548126032-079a0fb0099d", description: "Un classico avvolgente dalla linea essenziale. La mano morbida del cashmere incontra una silhouette pensata per attraversare le stagioni.", composition: "90% lana vergine, 10% cashmere", dimensions: "Vestibilità regolare. Taglia IT 42." },
+      { id: 2, brand: "Bottega Veneta", name: "Borsa intrecciata vintage", price: 980, category: "Borse", size: "Unica", color: "Marrone", condition: "Ottime condizioni", image: "photo-1548036328-c9fa89d128fa", back: "photo-1584917865442-de89df76afd3", description: "Un'icona riconoscibile al tatto. Intreccio artigianale e proporzioni morbide in un accessorio dal fascino discreto.", composition: "Pelle intrecciata", dimensions: "L 28 × A 20 × P 10 cm. Tracolla removibile." },
+      { id: 3, brand: "Prada", name: "Giacca sartoriale in lana", price: 740, category: "Abbigliamento", size: "S", color: "Nero", condition: "Mai indossato", image: "photo-1591369822096-ffd140ec948f", back: "photo-1592878904946-b3cd8ae243d0", description: "Una costruzione precisa, alleggerita da una linea contemporanea. Da indossare con naturalezza, dal giorno alla sera.", composition: "100% lana vergine. Fodera in viscosa.", dimensions: "Vestibilità regolare. Taglia IT 40." },
+      { id: 4, brand: "Saint Laurent", name: "Borsa a spalla Le 5 à 7", price: 1120, category: "Borse", size: "Unica", color: "Nero", condition: "Ottime condizioni", image: "photo-1584917865442-de89df76afd3", back: "photo-1548036328-c9fa89d128fa", description: "Linee pulite e dettagli essenziali definiscono una borsa pensata per accompagnare ogni momento.", composition: "Pelle liscia", dimensions: "L 23 × A 16 × P 6 cm." },
+      { id: 5, brand: "Loewe", name: "Camicia in popeline", price: 390, category: "Abbigliamento", size: "L", color: "Avorio", condition: "Ottime condizioni", image: "photo-1598554747436-c9293d6a588f", back: "photo-1598033129183-c4f50c736f10", description: "Popeline di cotone dalla mano fresca, rifinito con dettagli delicati e una vestibilità naturalmente fluida.", composition: "100% cotone", dimensions: "Vestibilità morbida. Taglia IT 44." },
+      { id: 6, brand: "Celine", name: "Occhiali da sole Triomphe", price: 320, category: "Accessori", size: "Unica", color: "Bordeaux", condition: "Mai indossato", image: "photo-1511499767150-a48a237f0083", back: "photo-1517841905240-472988babdf9", description: "Una montatura dal carattere deciso, bilanciata da linee raffinate e lenti con protezione UV.", composition: "Acetato. Lenti con protezione UV.", dimensions: "Completi di custodia originale." }
+    ];
+    const cart = [];
+    const money = value => new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(value);
+    const imageUrl = (id, width = 900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
+    const arrivalGrid = document.getElementById("arrival-grid");
+    const catalogGrid = document.getElementById("catalog-grid");
+    const filters = ["category", "size", "color", "designer"].map(key => document.getElementById(`filter-${key}`));
+    const header = document.getElementById("site-header");
+    let activeProduct = null;
+    let toastTimer;
+
+    function productCard(product) {
+      return `<article class="product-card" tabindex="0" role="button" aria-label="Visualizza ${product.brand}, ${product.name}" data-product="${product.id}">
+        <div class="product-image">
+          <img class="front-image" src="${imageUrl(product.image)}" alt="${product.brand}, ${product.name}" loading="lazy">
+          <img class="back-image" src="${imageUrl(product.back)}" alt="" loading="lazy">
+          <span class="condition">${product.condition}</span>
+          <button class="quick-view" type="button" data-product="${product.id}">Visualizza il capo</button>
+        </div>
+        <div class="product-info"><div><p class="product-brand">${product.brand}</p><p class="product-name">${product.name}</p></div><p class="product-price">${money(product.price)}</p></div>
+      </article>`;
+    }
+
+    function renderCatalog() {
+      const [category, size, color, designer] = filters.map(select => select.value);
+      const query = document.getElementById("search-input").value.trim().toLocaleLowerCase("it");
+      const shown = products.filter(product =>
+        (!category || product.category === category) &&
+        (!size || product.size === size) &&
+        (!color || product.color === color) &&
+        (!designer || product.brand === designer) &&
+        (!query || `${product.brand} ${product.name} ${product.category} ${product.color}`.toLocaleLowerCase("it").includes(query))
+      );
+      catalogGrid.innerHTML = shown.length ? shown.map(productCard).join("") : '<p class="empty-state">Non abbiamo trovato capi con questi criteri. Prova a modificare i filtri.</p>';
+      document.getElementById("results-count").textContent = `${shown.length} ${shown.length === 1 ? "pezzo selezionato" : "pezzi selezionati"}`;
+    }
+
+    function renderAllProducts() {
+      arrivalGrid.innerHTML = products.slice(0, 3).map(productCard).join("");
+      const designers = [...new Set(products.map(product => product.brand))].sort();
+      designers.forEach(brand => filters[3].add(new Option(brand, brand)));
+      renderCatalog();
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    function openOverlay(id) {
+      document.getElementById(id).classList.add("open");
+      document.getElementById(id).setAttribute("aria-hidden", "false");
+      document.body.classList.add("locked");
+    }
+
+    function closeOverlay(id) {
+      const overlay = document.getElementById(id);
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+      if (!document.querySelector(".overlay.open")) document.body.classList.remove("locked");
+    }
+
+    function openProduct(id) {
+      const product = products.find(item => item.id === Number(id));
+      if (!product) return;
+      activeProduct = product;
+      document.getElementById("detail-gallery").innerHTML = [product.image, product.back].map((image, index) =>
+        `<img src="${imageUrl(image, 1100)}" alt="${product.brand}, ${product.name}${index ? ", dettaglio sul retro" : ""}">`
+      ).join("");
+      document.getElementById("detail-copy").innerHTML = `
+        <span class="eyebrow">${product.brand}</span><h3 class="serif" id="detail-name">${product.name}</h3>
+        <p class="detail-price">${money(product.price)}</p>
+        <p class="detail-description">${product.description}</p>
+        <div class="detail-condition"><strong>${product.condition}</strong><br>Un pezzo selezionato e verificato dal team Nexora.</div>
+        <h4>Taglia e vestibilità</h4><p class="detail-description">${product.dimensions}</p>
+        <h4>Composizione</h4><p class="detail-description">${product.composition}</p>
+        <label class="sr-only" for="detail-size"></label><select class="size-select" id="detail-size" aria-label="Taglia">${product.size === "Unica" ? '<option>Taglia unica</option>' : `<option>${product.size} — taglia indicata</option>`}</select>
+        <button class="add-button" id="add-to-bag">Aggiungi alla shopping bag</button>
+        <p class="detail-assurance">Autenticità verificata con cura. Spedizione tracciata e assicurata. Per informazioni su resi e condizioni, contatta il nostro atelier.</p>`;
+      openOverlay("product-overlay");
+      document.getElementById("add-to-bag").addEventListener("click", () => {
+        cart.push(activeProduct);
+        updateCartCount();
+        closeOverlay("product-overlay");
+        showToast("Aggiunto alla shopping bag. Ricorda: il checkout non è attivo in questa demo.");
+      });
+    }
+
+    function updateCartCount() {
+      document.getElementById("bag-count").textContent = cart.length;
+    }
+
+    function renderCart() {
+      const content = document.getElementById("cart-content");
+      if (!cart.length) {
+        content.innerHTML = '<p class="cart-empty">La tua shopping bag ti aspetta.</p><p class="cart-disclaimer">Questa è una demo: non vengono raccolti ordini né effettuati pagamenti.</p>';
+        return;
+      }
+      content.innerHTML = `<div>${cart.map((product, index) => `<article class="cart-item"><img src="${imageUrl(product.image, 260)}" alt=""><div><h3>${product.name}</h3><p>${product.brand}<br>${product.size === "Unica" ? "Taglia unica" : `Taglia ${product.size}`}<br>${money(product.price)}</p></div><button class="remove-item" data-remove="${index}">Rimuovi</button></article>`).join("")}</div>
+        <div class="cart-total"><span>Totale indicativo</span><strong>${money(cart.reduce((sum, product) => sum + product.price, 0))}</strong></div>
+        <p class="cart-disclaimer">Prototipo dimostrativo: il checkout e i pagamenti non sono attivi. Per acquistare, contatta l'atelier.</p>
+        <a class="add-button" style="display:block;text-align:center" href="mailto:atelier@nexora.it?subject=Informazioni%20sugli%20articoli%20Nexora">Contatta l'atelier</a>`;
+      content.querySelectorAll("[data-remove]").forEach(button => button.addEventListener("click", () => {
+        cart.splice(Number(button.dataset.remove), 1);
+        updateCartCount();
+        renderCart();
+      }));
+    }
+
+    document.addEventListener("click", event => {
+      const trigger = event.target.closest("[data-product]");
+      if (trigger) openProduct(trigger.dataset.product);
+      const closer = event.target.closest("[data-close]");
+      if (closer) closeOverlay(closer.dataset.close);
+      if (event.target.classList.contains("overlay")) closeOverlay(event.target.id);
+    });
+    document.addEventListener("keydown", event => {
+      const card = event.target.closest(".product-card");
+      if (card && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        openProduct(card.dataset.product);
+      }
+      if (event.key === "Escape") {
+        document.querySelectorAll(".overlay.open").forEach(overlay => closeOverlay(overlay.id));
+        document.getElementById("search-panel").classList.remove("open");
+        document.getElementById("mobile-nav").classList.remove("open");
+      }
+    });
+    filters.forEach(select => select.addEventListener("change", renderCatalog));
+    window.addEventListener("scroll", () => header.classList.toggle("scrolled", window.scrollY > 24), { passive: true });
+
+    document.getElementById("cart-toggle").addEventListener("click", () => { renderCart(); openOverlay("cart-overlay"); });
+    document.getElementById("search-toggle").addEventListener("click", () => {
+      const panel = document.getElementById("search-panel");
+      panel.classList.toggle("open");
+      if (panel.classList.contains("open")) document.getElementById("search-input").focus();
+    });
+    document.getElementById("search-close").addEventListener("click", () => document.getElementById("search-panel").classList.remove("open"));
+    document.getElementById("search-form").addEventListener("submit", event => {
+      event.preventDefault();
+      document.getElementById("catalogo").scrollIntoView();
+      document.getElementById("search-panel").classList.remove("open");
+      renderCatalog();
+    });
+    document.getElementById("search-input").addEventListener("input", renderCatalog);
+    document.getElementById("account-action").addEventListener("click", () => showToast("L'area personale sarà disponibile quando il servizio account sarà collegato."));
+    document.getElementById("menu-toggle").addEventListener("click", event => {
+      const nav = document.getElementById("mobile-nav");
+      const open = nav.classList.toggle("open");
+      event.currentTarget.setAttribute("aria-expanded", String(open));
+      header.classList.toggle("menu-open", open);
+    });
+    document.getElementById("mobile-nav").addEventListener("click", event => {
+      if (event.target.closest("a")) {
+        document.getElementById("mobile-nav").classList.remove("open");
+        header.classList.remove("menu-open");
+        document.getElementById("menu-toggle").setAttribute("aria-expanded", "false");
+      }
+    });
+    document.getElementById("newsletter-form").addEventListener("submit", event => {
+      event.preventDefault();
+      document.getElementById("newsletter-note").textContent = "Grazie. La newsletter è dimostrativa e non salva il tuo indirizzo.";
+      event.currentTarget.reset();
+    });
+
+    renderAllProducts();
+  </script>
+</body>
+</html>
